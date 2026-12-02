@@ -1,35 +1,31 @@
-## Project overview
+## Why I changed projects
 
-My Discovery Project is an Arduino pedestrian crossing system. I wanted to understand how a microcontroller reads an input and uses it to control something physical. The design uses an Arduino Uno R3, three LEDs, a pushbutton, resistors, and jumper wires. Blue represents normal traffic flow because I had a blue LED available instead of green. After a button press, the intended sequence is yellow for two seconds, red for five seconds to represent crossing, then blue again. My version has no buzzer.
+My first idea was a motorized laptop stand that I could adjust with an Arduino. I liked the idea of building something I would actually use. Once I looked into it, though, there was more mechanical work involved than I was ready for. The stand would have to support a laptop and move it reliably. I decided to scale the project down and spend more time learning the Arduino and circuit basics.
 
-## Original idea and change of scope
+I switched to a pedestrian crossing system using an Arduino Uno R3, three LEDs, and a pushbutton. The plan is for blue to represent normal traffic flow. Pressing the button starts a two-second yellow light, followed by five seconds of red for the crossing period, then blue again. I used blue because that was the LED I had available, and I left out the buzzer.
 
-I originally planned a motorized adjustable laptop stand. As I looked into the design, I realized that supporting a laptop and moving it reliably would add mechanical work beyond the Arduino programming. With the time and experience I had, I needed a smaller project. The crossing system kept the input, output, and automation concepts I wanted to learn while giving me a circuit I could work through one component at a time.
+## From Tinkercad to the breadboard
 
-## Design and development
+I started with an Arduino traffic-signal example credited to Noah Lord and used Tinkercad to work on the circuit and code. Being able to see the connections in the simulation helped while I was learning how the breadboard was organized. I then put together the physical setup with the Arduino, LEDs, resistors, button, and jumper wires.
 
-I began by researching Arduino traffic signals and working from a pedestrian-crossing example credited to Noah Lord. I used Tinkercad Circuits to work on the connections and code before physical assembly. I had to learn which breadboard holes connect internally, how each LED connects through a resistor, and how the pushbutton connects to a digital input.
+The pin numbers were something I had to keep checking. A wire connected to one digital pin would not do what I expected if the code was controlling another. I also had to trace the path through the LED and resistor back to ground. Looking at the circuit that way made more sense than just checking whether the wires looked like they were in the right places.
 
-In the Arduino C++ code, I worked on matching pin assignments to the circuit. A finite state machine gave the program a way to track the current light. Each state defines which output is active and when to move to the next one. The button starts the change from normal traffic flow, and timing controls the remaining transitions.
+## Getting the lights to work
 
-## Challenges and troubleshooting
+At first, I had trouble getting the LEDs to turn on. I had to go back over which breadboard holes were connected, the direction of the LEDs, and the ground connections. I learned to pay attention to LED polarity and to use a resistor to limit the current through each LED.
 
-Getting an LED to light was harder than I expected. I had to check its polarity, the breadboard connections, and whether the wire reached the pin named in the code. I also learned why an LED needs a current-limiting resistor.
+There were code problems too. In Tinkercad, I ended up with duplicate `setup()` and `loop()` functions, which caused compilation errors. I had to sort that out before I could test what the lights were doing. Trying individual LEDs and the Arduino's built-in LED gave me smaller things to check while I worked through the setup.
 
-In Tinkercad, duplicate `setup()` and `loop()` functions caused compilation errors. I had to sort out the program structure before I could test the circuit. Testing individual LEDs and the Arduino's built-in LED helped me narrow down what to check next. Code that compiles still needs correct wiring. Troubleshooting meant checking both instead of assuming the problem was always in the program.
+The frustrating part was that a problem could be in either place. Correcting the program would not fix a wire connected to the wrong pin. I got more comfortable checking one part before changing several things at once.
 
-## ECE skills developed
+## What I learned
 
-This project gave me practice with circuit prototyping through breadboards, resistors, and jumper wires. Programming the Arduino helped me understand digital input/output. The button provides an input, and the LED pins are outputs controlled by the program.
+This was practice with circuit prototyping and introductory Arduino C++. The pushbutton helped me understand digital inputs, while controlling the LEDs gave me a way to see what the output instructions were doing.
 
-The state machine made the sequence easier for me to follow because each light has a defined condition for changing. Tinkercad also let me work on circuit simulation and debugging before physical implementation. I started to understand hardware-software integration through the mistakes I encountered. A pin number in the code has to match an electrical connection for the system to behave as intended.
+I also started learning about finite state machines. For this circuit, the program needs to keep track of the current light and decide when to change it. Breaking that into blue, yellow, and red states made the sequence easier to follow. Tinkercad gave me a place to test those ideas before checking the physical wiring.
 
-## Current progress
+## Where I am now
 
-The project is still in progress. My saved files include a traffic-signal starting sketch and a separate built-in LED blink test. The starting sketch still contains green-light and buzzer logic, so adapting it to my blue-light, no-buzzer design and five-second crossing period remains a step to finish. I have not documented a verified final simulation or physical prototype. The sequence above describes my design goal. My next check is to record each light's timing and response to a button press.
+I now have a physical breadboard setup, shown in the photo below. The video records the LEDs changing through blue, yellow, and red and returning to blue during testing. My next checks are the light intervals and how the button behaves when another crossing is already underway.
 
-## Reflection and next steps
-
-I came into this project thinking mostly about what I wanted the system to do. Working through the wiring and code made me pay more attention to how I would test it. That experience connects to my interests in embedded systems, industrial automation, and Robotics & Autonomous Systems.
-
-I'd like to add a dedicated walk indicator, improve button responsiveness, and try more realistic signal timing. Later, I want to use these skills in projects with additional sensors, motors, or a more capable microcontroller.
+I'd like to add a separate walk indicator and improve the button handling. Longer term, I still want to try projects with sensors and motors, including work related to robotics or automation. This build gave me a better sense of where to start. Before I take on a moving laptop stand, I want to be more comfortable testing each part of the circuit and understanding what the code is asking it to do.
