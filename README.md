@@ -26,11 +26,18 @@ python -m streamlit run app.py
   Use a public-facing copy with private contact details removed.
 - **Contact** reads public email and LinkedIn values from
   `content/contact.py`.
-- **Showcase** reads the original 400+ word feature from
-  `content/discovery_showcase.md`. Cover the goal, your role, the circuit and
-  code, tests and observations, what changed, and your reflection. Put original
-  photos in `assets/discovery/` and add their filenames and captions to
-  `DISCOVERY_PHOTOS` in `content/projects.py`.
+- **Discovery Project** reads the feature from `content/discovery_showcase.md`.
+  The page labels the blue → yellow → red → blue sequence as the intended design
+  and keeps the project in progress until the simulation or build is verified.
+  Its gallery has three reserved spaces. Add original media to
+  `assets/discovery/` using these names, or change the filename and caption pairs
+  in `DISCOVERY_PHOTOS` in `content/projects.py`.
+  - `tinkercad-circuit.png` for the actual Tinkercad circuit screenshot.
+  - `arduino-breadboard.jpg` for the Arduino and breadboard photo.
+  - `prototype-demo.mp4` for a demonstration video. This can also be an image
+    by changing the filename in `DISCOVERY_PHOTOS`.
+  The gallery displays placeholders until the files exist. Add at least one
+  original project photo or video before submission.
 
 The draft exceeds 1,000 words across the public pages, including the five
 selectable roadmap years. Its visuals are the supplied portrait, two program
