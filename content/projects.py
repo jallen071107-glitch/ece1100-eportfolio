@@ -1,6 +1,6 @@
 PROJECTS = {
     "discovery": (
-        "Arduino Pedestrian Crossing System", "ECE 1100 · In progress",
+        "Arduino Pedestrian Crossing System", "ECE 1100 · Prototype testing",
         "A button-controlled traffic signal using an Arduino Uno R3 and three LEDs.",
         "",
     ),
@@ -39,7 +39,7 @@ PROJECTS = {
 # Replace these filenames with original media stored in assets/discovery/.
 # Images use st.image. MP4, MOV, WEBM, and M4V files use st.video.
 DISCOVERY_PHOTOS = [
-    ("tinkercad-circuit.png", "Tinkercad circuit screenshot"),
-    ("arduino-breadboard.jpg", "Arduino and breadboard setup"),
-    ("prototype-demo.mp4", "Physical prototype or demonstration"),
+    ("tinkercad-circuit.png", "My circuit in Tinkercad, with the button and three LED branches."),
+    ("arduino-breadboard.png", "The Arduino Uno and breadboard setup during testing."),
+    ("prototype-demo.mp4", "Prototype test showing the blue, yellow, and red LEDs changing."),
 ]
