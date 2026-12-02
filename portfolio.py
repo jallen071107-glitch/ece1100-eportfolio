@@ -110,16 +110,29 @@ def project_page(slug):
                        "https://lab2webdevallen-j5byeyazwx6ctmblgbcwut.streamlit.app/")
         st.image(str(ASSETS / "survey-flow.svg"), caption="How survey responses reach the Visuals page")
     if slug == "discovery":
-        st.header("Showcase")
+        with st.container(border=True):
+            st.caption("Intended signal sequence")
+            st.markdown("**Blue → Yellow → Red → Blue**")
+            st.caption("Wait for button · Yellow for 2 seconds · Red for 5 seconds · Return to blue")
         article = (ROOT / "content" / "discovery_showcase.md").read_text(encoding="utf-8")
         if article.strip():
             st.markdown(article)
-            for filename, caption in DISCOVERY_PHOTOS:
-                st.image(str(ASSETS / "discovery" / filename), caption=caption)
-        else:
-            with st.container(border=True):
-                st.subheader("Project write-up and original photos")
-                st.markdown("The build is in progress. I’ll share my setup, testing, and observations here for the Showcase.")
+        st.divider()
+        st.header("Project gallery")
+        media = [(ASSETS / "discovery" / filename, caption)
+                 for filename, caption in DISCOVERY_PHOTOS]
+        if not any(path.is_file() for path, _ in media):
+            st.info("Original project media still needs to be added before submission.")
+        for column, (path, caption) in zip(st.columns(max(1, len(media))), media):
+            with column.container(border=True):
+                st.subheader(caption)
+                if path.is_file():
+                    if path.suffix.lower() in {".mp4", ".mov", ".webm", ".m4v"}:
+                        st.video(str(path))
+                    else:
+                        st.image(str(path), caption=caption)
+                else:
+                    st.caption("Original photo, screenshot, or video pending")
 
 
 def resume():
