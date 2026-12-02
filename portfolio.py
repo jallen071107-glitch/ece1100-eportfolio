@@ -110,28 +110,26 @@ def project_page(slug):
                        "https://lab2webdevallen-j5byeyazwx6ctmblgbcwut.streamlit.app/")
         st.image(str(ASSETS / "survey-flow.svg"), caption="How survey responses reach the Visuals page")
     if slug == "discovery":
-        with st.container(border=True):
-            st.caption("Intended signal sequence")
-            st.markdown("**Blue → Yellow → Red → Blue**")
-            st.caption("Wait for button · Yellow for 2 seconds · Red for 5 seconds · Return to blue")
+        st.caption("Intended sequence · Blue until a button press → Yellow for 2 seconds → Red for 5 seconds → Blue")
         article = (ROOT / "content" / "discovery_showcase.md").read_text(encoding="utf-8")
         if article.strip():
             st.markdown(article)
         st.divider()
-        st.header("Project gallery")
+        st.header("Photos and testing")
         media = [(ASSETS / "discovery" / filename, caption)
                  for filename, caption in DISCOVERY_PHOTOS]
         if not any(path.is_file() for path, _ in media):
             st.info("Original project media still needs to be added before submission.")
-        for column, (path, caption) in zip(st.columns(max(1, len(media))), media):
-            with column.container(border=True):
-                st.subheader(caption)
-                if path.is_file():
-                    if path.suffix.lower() in {".mp4", ".mov", ".webm", ".m4v"}:
-                        st.video(str(path))
-                    else:
-                        st.image(str(path), caption=caption)
+        for path, caption in media:
+            if path.is_file():
+                if path.suffix.lower() in {".mp4", ".mov", ".webm", ".m4v"}:
+                    st.video(str(path))
+                    st.caption(caption)
                 else:
+                    st.image(str(path), caption=caption)
+            else:
+                with st.container(border=True):
+                    st.subheader(caption)
                     st.caption("Original photo, screenshot, or video pending")
 
 

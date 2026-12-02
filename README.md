@@ -28,13 +28,15 @@ python -m streamlit run app.py
   `content/contact.py`.
 - **Discovery Project** reads the feature from `content/discovery_showcase.md`.
   The page labels the blue → yellow → red → blue sequence as the intended design
-  and keeps the project in progress until the simulation or build is verified.
-  Its gallery has three reserved spaces. Add original media to
+  and labels the current build as a prototype under test.
+  Its documentation includes the supplied Tinkercad screenshot, breadboard
+  photo, and test video. Add or replace original media in
   `assets/discovery/` using these names, or change the filename and caption pairs
   in `DISCOVERY_PHOTOS` in `content/projects.py`.
   - `tinkercad-circuit.png` for the actual Tinkercad circuit screenshot.
-  - `arduino-breadboard.jpg` for the Arduino and breadboard photo.
-  - `prototype-demo.mp4` for a demonstration video. This can also be an image
+  - `arduino-breadboard.png` for the Arduino and breadboard photo.
+  - `prototype-demo.mp4` for the test video, converted from the original MOV
+    to a smaller browser-compatible MP4. This can also be an image
     by changing the filename in `DISCOVERY_PHOTOS`.
   The gallery displays placeholders until the files exist. Add at least one
   original project photo or video before submission.
