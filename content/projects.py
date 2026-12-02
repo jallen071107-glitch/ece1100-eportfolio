@@ -1,18 +1,8 @@
 PROJECTS = {
     "discovery": (
-        "Arduino Discovery Project", "ECE 1100 · In progress",
-        "An Arduino project exploring how a program interacts with a physical circuit.",
-        """
-        The Discovery Project is my opportunity to work through a hardware problem
-        from the setup through testing. With Arduino, there are two places to look
-        when something behaves differently than expected: what the code tells the
-        board to do and how the components are connected. I want to document both so
-        that someone else can follow the reasoning behind the build.
-
-        The Showcase will explain the problem, my role, the circuit and code, and
-        what changed between the first setup and the version I test. I’ll include
-        original photos with captions that point out what each image shows.
-        """,
+        "Arduino Pedestrian Crossing System", "ECE 1100 · In progress",
+        "A button-controlled traffic signal using an Arduino Uno R3 and three LEDs.",
+        "",
     ),
     "spider-man": (
         "Spider-Man Fan Survey & Dashboard", "CS 1301 · Interactive web apps",
@@ -46,5 +36,10 @@ PROJECTS = {
     ),
 }
 
-# Add (filename, caption) pairs for original photos stored in assets/discovery/.
-DISCOVERY_PHOTOS = []
+# Replace these filenames with original media stored in assets/discovery/.
+# Images use st.image. MP4, MOV, WEBM, and M4V files use st.video.
+DISCOVERY_PHOTOS = [
+    ("tinkercad-circuit.png", "Tinkercad circuit screenshot"),
+    ("arduino-breadboard.jpg", "Arduino and breadboard setup"),
+    ("prototype-demo.mp4", "Physical prototype or demonstration"),
+]
